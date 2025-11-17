@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Next Commerce – Nền tảng TMĐT toàn diện
 
-## Getting Started
+Next Commerce là website thương mại điện tử được xây dựng bằng Next.js (App Router) kết hợp MongoDB. Dự án bao gồm đầy đủ tính năng dành cho khách hàng, quản trị viên, marketing và tích hợp thanh toán/ vận chuyển giả lập phù hợp cho thị trường Việt Nam.
 
-First, run the development server:
+## Công nghệ chính
+
+- Next.js 16 App Router (TypeScript)
+- MongoDB + Mongoose
+- NextAuth (Credentials)
+- Tailwind CSS v4
+- Zustand, SWR, React Hook Form, Zod
+
+## Cấu trúc chính
+
+- `src/app` – App Router với trang khách hàng, tài khoản và admin
+- `src/app/api` – API Route (REST) cho sản phẩm, đơn hàng, marketing...
+- `src/components` – UI cho khách/ admin
+- `src/lib` – Kết nối DB, helper auth, validate
+- `src/models` – Mongoose Model
+
+## Cài đặt & chạy dự án
+
+1. Cài đặt dependencies:
+
+```bash
+npm install
+```
+
+2. Thiết lập biến môi trường (tạo file `.env.local` từ `env.example`):
+
+```
+MONGODB_URI=mongodb://localhost:27017/ecommerce
+MONGODB_DB=next_ecommerce
+NEXTAUTH_SECRET=thay_bang_chuoi_bao_mat
+NEXTAUTH_URL=http://localhost:3000
+JWT_SECRET=thay_bang_chuoi_khac
+# SMTP_* nếu muốn gửi email
+```
+
+> MongoDB có thể chạy local hoặc Atlas. Khi dùng Atlas nhớ mở whitelist IP.
+
+3. Khởi chạy server development:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ứng dụng chạy tại `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tài khoản mặc định
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Bạn có thể tự đăng ký tài khoản khách hàng qua giao diện. Để tạo tài khoản admin, sau khi đăng ký hãy cập nhật `role` trong MongoDB thành `admin`/`manager`.
 
-## Learn More
+## Tính năng nổi bật
 
-To learn more about Next.js, take a look at the following resources:
+- **Khách hàng**: Trang chủ, tìm kiếm, lọc, chi tiết sản phẩm, giỏ hàng, thanh toán, wishlist, quản lý đơn, địa chỉ.
+- **Quản trị**: Dashboard doanh thu, quản lý sản phẩm, đơn hàng (cập nhật trạng thái), khách hàng, nội dung (CMS, blog, banner), mã giảm giá.
+- **Marketing**: Flash sale, coupon, đăng ký nhận tin, SEO metadata.
+- **Tích hợp giả lập**: Thanh toán COD/ chuyển khoản/ ví, API tính phí vận chuyển mẫu.
+- **Kiểm thử bảo mật**: NextAuth (JWT session), bcrypt, phân quyền admin.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Lệnh hữu ích
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev      # chạy development
+npm run build    # build production
+npm run start    # chạy production (sau khi build)
+npm run lint     # kiểm tra lint (eslint)
+```
 
-## Deploy on Vercel
+## Kiểm thử chức năng
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Sản phẩm**: tạo sản phẩm từ admin (`/admin/products`), verify xuất hiện ở storefront.
+- **Đơn hàng**: đặt thử đơn hàng với COD, kiểm tra admin `/admin/orders` cập nhật trạng thái.
+- **Coupon**: tạo coupon ở `/admin/marketing`, áp dụng tại trang giỏ hàng/checkout.
+- **Flash Sale**: tạo flash sale (Mongo seed/ admin) và xem tại `/flash-sale`.
+- **Auth**: đăng ký, đăng nhập, đổi thông tin cá nhân/ địa chỉ, wishlist.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Triển khai
+
+- Build production: `npm run build`.
+- Deploy trên Vercel/ bất kỳ môi trường Node 18+.
+- Cần cấu hình biến môi trường giống `.env`.
+
+## Đóng góp & mở rộng
+
+- Thêm tích hợp cổng thanh toán thật (VNPay, MoMo...)
+- Tích hợp dịch vụ vận chuyển thông qua API thực (GHN, GHTK...)
+- Sử dụng hệ thống media (Cloudinary, S3) cho quản lý ảnh.
+- Viết test (Jest/Playwright) cho các luồng chính.
